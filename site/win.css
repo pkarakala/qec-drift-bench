@@ -24,6 +24,7 @@
 .tree a[aria-current="page"]::before { border-color: var(--title-ink) }
 .tree a.dim { color: var(--muted) }
 
+.doc:focus { outline: none }
 .doc { overflow: auto; padding: 18px 22px 28px; overscroll-behavior: contain }
 .doc .kick { margin: 0; font: 500 12.5px/1.4 var(--f-mono); color: var(--ink-2) }
 .doc h3.t { margin: 4px 0 6px; font: 650 clamp(19px, 2.2vw, 24px)/1.2 var(--f-ui); text-wrap: balance; max-width: 44ch }
@@ -41,7 +42,7 @@
 .flow path { stroke: var(--ink); fill: none; stroke-width: 1.2 } .flow .ah { fill: var(--ink) }
 /* The task diagram: four boxes joined by arrows, one row on wide screens, one column on phones. */
 .flowh { display: grid; grid-template-columns: minmax(0, 1fr) 22px minmax(0, 1fr) 22px minmax(0, 1fr) 22px minmax(0, 1fr); align-items: stretch; font-size: 13px; line-height: 1.4 }
-.flowh:has(> .fb:nth-of-type(3):last-of-type) { grid-template-columns: minmax(0, 1fr) 22px minmax(0, 1fr) 22px minmax(0, 1fr) }
+.flowh.three { grid-template-columns: minmax(0, 1fr) 22px minmax(0, 1fr) 22px minmax(0, 1fr) }
 .flowh .fb { border: 1px solid var(--edge); background: var(--sheet); padding: 9px 10px; color: var(--ink-2); box-shadow: 2px 2px 0 color-mix(in srgb, var(--edge) 25%, transparent) }
 .flowh .fb b { display: block; margin-bottom: 3px; color: var(--ink); font-size: 13px }
 .flowh .fb.you { background: var(--hi-cell) } .flowh .fb.hid { border-style: dashed }
@@ -89,7 +90,7 @@ pre { background: var(--sheet); border: 1px solid var(--edge); box-shadow: inset
   .icons { position: static; display: flex; flex-wrap: wrap; justify-content: center; width: auto; max-width: 1120px; margin: 14px auto 0; gap: 2px 8px }
   .dicon { width: 92px }
 }
-@media (max-width: 960px) { .flowh, .flowh:has(> .fb:nth-of-type(3):last-of-type) { grid-template-columns: minmax(0, 1fr) } .flowh .arr { height: 18px } .flowh .arr::before { left: 50%; right: auto; top: 2px; bottom: 6px; border-top: 0; border-left: 1.5px solid var(--ink) } .flowh .arr::after { left: calc(50% - 4px); right: auto; top: auto; bottom: 1px; border: 4.5px solid transparent; border-top: 6px solid var(--ink); border-bottom: 0 }
+@media (max-width: 960px) { .flowh, .flowh.three { grid-template-columns: minmax(0, 1fr) } .flowh .arr { height: 18px } .flowh .arr::before { left: 50%; right: auto; top: 2px; bottom: 6px; border-top: 0; border-left: 1.5px solid var(--ink) } .flowh .arr::after { left: calc(50% - 4px); right: auto; top: auto; bottom: 1px; border: 4.5px solid transparent; border-top: 6px solid var(--ink); border-bottom: 0 }
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)) } .steps { grid-template-columns: 1fr } }
 @media (max-width: 760px) {
   .dev { grid-template-columns: minmax(0, 1fr) } .stage { min-height: 340px; border-right: 0; border-bottom: 1px solid var(--rule) } .hint { display: none }

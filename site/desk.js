@@ -10,6 +10,7 @@ const narrow = () => matchMedia('(max-width: 760px)').matches
 export function createDesk({ specs, routes, launcher }) {
   const wins = {} // id -> { el, spec, node, min }
   let z = 500
+  let opener = null
   let opened = 0
   const bar = $('#wins')
 
@@ -90,9 +91,12 @@ export function createDesk({ specs, routes, launcher }) {
   function show(id, node) {
     const w = wins[id] ?? build(id)
     w.el.dataset.id = id
+    const was = w.min || w.el.hidden || !w.node
+    if (!w.el.contains(document.activeElement) && !document.activeElement?.closest('.win.float')) opener = document.activeElement
     w.min = false
     w.el.hidden = false
-    if (w.node !== node) {
+    if (w.node !== node || w.dirty) {
+      w.dirty = false
       w.node = node
       tree(w)
       const doc = w.el.querySelector('.doc')
@@ -104,13 +108,14 @@ export function createDesk({ specs, routes, launcher }) {
       w.el.querySelector('[data-addr]').textContent = `${w.spec.path}${node && node !== w.spec.home ? `\\${node.toUpperCase()}` : ''}`
     }
     focus(id)
+    if (was || !w.el.contains(document.activeElement)) w.el.querySelector('.doc').focus({ preventScroll: true })
     if (narrow()) document.documentElement.style.overflow = 'hidden'
   }
 
   function focus(id) {
     const w = wins[id]
-    if (!w || +w.el.style.zIndex === z) return
-    w.el.style.zIndex = ++z
+    if (!w) return
+    if (+w.el.style.zIndex !== z) w.el.style.zIndex = ++z
     paintBar()
   }
 
@@ -130,7 +135,10 @@ export function createDesk({ specs, routes, launcher }) {
     paintBar()
     const top = Object.entries(wins).filter(([, w]) => !w.min).sort((a, b) => b[1].el.style.zIndex - a[1].el.style.zIndex)[0]
     history.replaceState(null, '', top ? `#${hashOf(top[0], top[1].node)}` : location.pathname + location.search)
-    if (!top) document.documentElement.style.overflow = ''
+    if (!top) {
+      document.documentElement.style.overflow = ''
+      if (opener?.isConnected) opener.focus({ preventScroll: true })
+    }
   }
 
   function route() {
@@ -154,6 +162,12 @@ export function createDesk({ specs, routes, launcher }) {
   menu.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => { toggle(false); go(b.dataset.go) }))
   document.addEventListener('pointerdown', (e) => { if (!menu.hidden && !menu.contains(e.target) && !startBtn.contains(e.target)) toggle(false) })
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { toggle(false); startBtn.focus() } })
+  menu.addEventListener('keydown', (e) => {
+    const items = [...menu.querySelectorAll('button')]
+    const i = items.indexOf(document.activeElement)
+    const j = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: items.length - 1 }[e.key]
+    if (j !== undefined) { e.preventDefault(); items[(j + items.length) % items.length].focus() }
+  })
 
   const clock = $('#clock')
   const tick = () => { clock.textContent = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) }
@@ -161,7 +175,11 @@ export function createDesk({ specs, routes, launcher }) {
   setInterval(tick, 20000)
 
   window.addEventListener('hashchange', route)
-  return { route, go, show, rerender: () => Object.values(wins).forEach((w) => { if (w.node) w.spec.render(w.node, w.el.querySelector('.doc')) }) }
+  return { route, go, show, rerender: () => Object.values(wins).forEach((w) => {
+    if (!w.node) return
+    if (w.min) w.dirty = true
+    else w.spec.render(w.node, w.el.querySelector('.doc'))
+  }) }
 }
 
 export async function copy(text, btn, label) {

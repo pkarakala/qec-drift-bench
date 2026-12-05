@@ -1,10 +1,10 @@
 // Page wiring: the desktop icons, the track cards, the standings window with one tab per track,
 // the device window with the 3D chip, and the floating windows (desk.js) with their pages
 // (pages.js). Every number comes from data/results.json or data/tracks.json.
-import { ENVS, ORDER, TRACKS, TRACK_ORDER, NAMES, PENDING, EFFORT, STRUCT_COLS, NETWORK_PLAN } from './content.js'
+import { ENVS, ORDER, TRACKS, TRACK_ORDER, NAMES, PENDING, EFFORT, STRUCT_COLS, STRUCT_ENVS, NETWORK_PLAN } from './content.js'
 import { icon } from './icons.js'
 import { createDesk } from './desk.js'
-import { D, esc, f2, pct, ivl, shipped, heldWhy, envPage, hardCharts, splitPage, timePage, cheatPage, failPage, decoderTask, networkPage, methodPage, citePage } from './pages.js'
+import { D, esc, f2, pct, ivl, shipped, heldWhy, envPage, hardCharts, structPage, splitPage, timePage, cheatPage, failPage, decoderTask, networkPage, methodPage, citePage } from './pages.js'
 
 const $ = (s) => document.querySelector(s)
 const day = (d) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
@@ -18,13 +18,12 @@ const head = (f, label, hash) => `<th style="--c:var(--l-${f})"><button type="bu
 function structTable() {
   const s = D.tracks.structured
   const cols = [...STRUCT_COLS.map(([k]) => (m) => m.percent[k]), (m) => m.ec_pass]
-  const top = cols.map((c) => Math.max(...s.models.map(c)))
   return `<div class="scroll"><table class="mx"><thead><tr><th>Model, ${esc(s.effort)} effort</th>
     ${STRUCT_COLS.map(([, short, , f]) => head(f, short, `diagnose-${f}`)).join('')}${head('qec', 'QEC pass rate', 'failures')}</tr></thead><tbody>
-    ${s.models.map((m) => `<tr><td>${esc(m.name)}</td>${cols.map((c, i) => `<td class="${c(m) === top[i] ? 'best' : ''}">${c(m).toFixed(1)}%</td>`).join('')}</tr>`).join('')}
+    ${s.models.map((m) => `<tr><td>${esc(m.name)}</td>${cols.map((c) => `<td>${c(m).toFixed(1)}%</td>`).join('')}</tr>`).join('')}
     </tbody></table></div>
-    <p class="foot">Pulse and Readout: ${esc(s.metrics['control-pulses']).toLowerCase()}. QEC errors avoided: ${esc(s.metrics['error-correction']).toLowerCase()}. QEC pass rate: share of tasks with a correct diagnosis and a repair that meets the recovery thresholds. Highlighted: best in each column.</p>
-    <p class="foot">${s.models.length} Codex configurations, ${s.tasks_per_env.readout} tasks per environment, ${s.rollouts} rollouts, verified ${day(s.verified)}. This study ran Codex models only; Claude results are on the hard tier.</p>`
+    <p class="foot">Pulse and Readout: ${esc(s.metrics['control-pulses']).toLowerCase()}. QEC errors avoided: ${esc(s.metrics['error-correction']).toLowerCase()}. QEC pass rate: share of tasks with a correct diagnosis and a repair that meets the recovery thresholds.</p>
+    <p class="foot">${s.models.length} Codex configurations, ${s.tasks_per_env.readout} tasks per environment, ${s.rollouts} rollouts, verified ${day(s.verified)}. One rollout per task and no interval, so close values are not ranked. This study ran Codex models only; Claude results are on the hard tier.</p>`
 }
 
 function hardTable() {
@@ -43,15 +42,16 @@ function hardTable() {
   const row = (id, label, base) => `<tr${base ? ' class="base"' : ''}><td>${base ? '' : `${rk[id]}. `}${esc(label)}</td>${cell({ rate: comp[id].mean, ci: comp[id].ci }, !base && comp[id].mean === topC, live.some((f) => few(f, id)))}${cols.map((f, i) => cell(cellv(f, id), !base && cellv(f, id)?.rate === top[i], few(f, id))).join('')}</tr>`
   const short = cols.flatMap((f) => ids.filter((id) => few(f, id)).map((id) => `${name[id] ?? id} on ${ENVS[f].short} (${roll(f, id)} of 3)`))
   const [d0, d1] = D.results.scored
-  const changed = live.flatMap((f) => ids.map((id) => cellv(f, id).split.changed.rate))
-  return `<p class="foot" style="margin:0 0 10px">On ${live.map((f) => ENVS[f].short).join(' and ')}, the selected ${live.length === 1 ? 'environment' : 'environments'}, the best agent passes ${f2(topC)} against ${f2(comp.reference.mean)} for the reference method. On devices that really changed, agents pass only ${pct(Math.min(...changed))} to ${pct(Math.max(...changed))} of tasks. These scores were used to select environments, so new models will test how well they generalize.</p>
+  const walls = ORDER.flatMap((f) => ids.flatMap((id) => cellv(f, id)?.wall_min ?? []))
+  const changed = live.flatMap((f) => ids.map((id) => cellv(f, id)?.split?.changed.rate)).filter((x) => x !== undefined)
+  return `<p class="foot" style="margin:0 0 10px">On ${live.map((f) => ENVS[f].short).join(' and ')}, the selected ${live.length === 1 ? 'environment' : 'environments'}, the best agent passes ${f2(topC)} against ${f2(comp.reference.mean)} for the reference method. ${changed.length ? `On devices that really changed, agents pass only ${pct(Math.min(...changed))} to ${pct(Math.max(...changed))} of tasks.` : ''} These scores were used to select environments, so new models will test how well they generalize.</p>
     <div class="scroll"><table class="mx"><thead><tr><th>Agent</th><th>Pass rate</th>${cols.map((f) => head(f, `${ENVS[f].short}${shipped(f) ? '' : ', held back'}`, f)).join('')}</tr></thead><tbody>
     ${ids.map((id) => row(id, name[id])).join('')}
     <tr class="pending"><td colspan="${2 + cols.length}">${esc(PENDING.join(', '))} <span class="stamp">pending</span> Not scored yet on this tier. They run under the same rule and harness before the first release.</td></tr>
     ${row('reference', 'Reference method', true)}${row('trivial', 'Floor: always answer "no change"', true)}</tbody></table></div>
     <p class="foot">Pass rate: mean over the selected environments of the share of tasks that pass the pass rule, with an approximate 95% interval from a bootstrap over ${D.results.composite.clusters} seed clusters. Rank: 1 plus the number of agents whose interval sits wholly above. Held-back environments do not count. ${cols.filter((f) => !shipped(f)).map((f) => `${ENVS[f].short}: ${heldWhy(f)}.`).join(' ')}</p>
     ${short.length ? `<p class="foot"><sup>a</sup>Fewer than 3 rollouts finished: ${esc(short.join(', '))}.</p>` : ''}
-    <p class="foot">All agents ran in Claude Code, headless, with no network and the grader out of reach, ${d0 === d1 ? `on ${day(d0)}` : `from ${day(d0)} to ${day(d1)}`}.</p>`
+    <p class="foot">All agents ran in Claude Code, headless, with no network and the grader out of reach, ${d0 === d1 ? `on ${day(d0)}` : `from ${day(d0)} to ${day(d1)}`}${walls.length ? `; episodes took ${Math.round(Math.min(...walls))} to ${Math.round(Math.max(...walls))} minutes` : ''}. Flux is a separate pilot and is not in the workshop preprint.</p>`
 }
 
 function decoderTable() {
@@ -119,11 +119,11 @@ const heading = (kick, title, lede) => `<p class="kick">${kick}</p><h3 class="t"
 const SPECS = {
   calibrate: {
     title: 'Diagnose and fix', icon: 'scope', path: TRACKS.calibrate.path, home: 'standings', tools: [['hard-tier', 'Hard tier'], ['method', 'Method']],
-    tree: [{ id: 'standings', label: 'Standings' }, { group: 'Environments', items: envItems(['readout', 'pulse', 'qec']) }, { id: 'failures', label: 'Where agents fail' }],
-    status: (n) => [n === 'standings' ? 'Standings' : n === 'failures' ? 'Error correction, failure groups' : ENVS[n].name, `${D.tracks.structured.models.length} models · verified ${day(D.tracks.structured.verified)}`],
+    tree: [{ id: 'standings', label: 'Standings' }, { group: 'Environments', items: ['pulse', 'readout', 'qec'].map((f) => ({ id: f, label: STRUCT_ENVS[f].key.replace('-', '_') })) }, { id: 'failures', label: 'Where agents fail' }],
+    status: (n) => [n === 'standings' ? 'Standings' : n === 'failures' ? 'Error correction, failure groups' : STRUCT_ENVS[n].name, `${D.tracks.structured.models.length} models · verified ${day(D.tracks.structured.verified)}`],
     render: (n, el) => {
       if (n === 'standings') { el.innerHTML = heading('diagnose and fix · standings', 'How each model does on each environment.', TRACKS.calibrate.card) + structTable(); wireGo(el) } else if (n === 'failures') failPage(el)
-      else envPage(n, el, 'calibrate')
+      else structPage(n, el)
     },
   },
   hard: {
@@ -138,7 +138,7 @@ const SPECS = {
       } else if (n === 'controls') splitPage(el)
       else if (n === 'time') timePage(el)
       else if (n === 'shortcuts') cheatPage(el)
-      else envPage(n, el, 'hard')
+      else envPage(n, el)
     },
   },
   decoder: {
@@ -152,7 +152,7 @@ const SPECS = {
   },
   network: {
     title: 'Network', icon: 'link', path: TRACKS.network.path, home: 'overview', tools: [],
-    tree: [{ id: 'overview', label: 'Overview' }, { group: 'Planned', items: NETWORK_PLAN.map(([l]) => ({ id: 'overview', label: l.toLowerCase().replace(/ /g, '_'), dim: true })) }],
+    tree: [{ id: 'overview', label: 'Overview' }, { group: 'Planned', items: NETWORK_PLAN.map(([l], i) => ({ id: `plan-${i}`, label: l.toLowerCase().replace(/ /g, '_'), dim: true })) }],
     status: () => ['In development', 'Not scored yet'],
     render: (n, el) => networkPage(el),
   },
@@ -210,7 +210,7 @@ async function main() {
   renderHome()
   desk.route()
   loadChip()
-  load('data/instances.json').then((x) => { D.instances = x }).catch((e) => console.error(e))
+  load('data/instances.json').then((x) => { D.instances = x }).catch((e) => { D.instancesError = true; console.error(e) })
   let raf = 0
   let lastW = innerWidth
   const redraw = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => desk.rerender()) }

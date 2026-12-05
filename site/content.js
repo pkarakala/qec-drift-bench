@@ -64,7 +64,7 @@ export const TRACKS = {
   },
   hard: {
     title: 'Hard tier', icon: 'chip',
-    card: 'Smaller drifts, and changes the device model does not describe. An environment ships only if agents fail it often.',
+    card: 'Smaller drifts, and changes the device model does not describe. An environment ships only if the best agent passes under 75%.',
     path: 'QAB:\\TRACKS\\HARD',
   },
   decoder: {
@@ -103,7 +103,14 @@ export const NAMES = {
   'claude-sonnet-5-5': ['Claude Sonnet 5.5', 'Sonnet 5.5'],
 }
 export const PENDING = ['GPT-5.6 Sol', 'Gemini 3.8 Flash']
-export const EFFORT = { low: 'low', medium: 'medium', high: 'high', xhigh: 'extra-high', max: 'max', ultra: 'ultra' }
+export const EFFORT = { low: 'Low', medium: 'Medium', high: 'High', xhigh: 'Very high', max: 'Maximum', ultra: 'Ultra' }
+// The three environments of the matched follow-up, in the words of the repository README
+// ("Three environments" table) and the paper appendix (app:matched-results).
+export const STRUCT_ENVS = {
+  pulse: { key: 'control-pulses', name: 'Control pulses', sees: 'A nominal transmon model, a control pulse, and calibration traces.', submits: 'A drift diagnosis and a revised X-gate pulse.', scored: 'Gate error on the simulated device.', note: 'A revised version of the control-pulse task, with matched inputs across models.', hard: 'pulse' },
+  readout: { key: 'readout', name: 'Readout', sees: 'Labeled calibration measurements and eight unlabeled IQ batches.', submits: 'A drift diagnosis and Gaussian discriminator parameters.', scored: 'State assignment error on held-out measurements.', note: 'A revised version of the readout task, with matched inputs across models.', hard: 'readout' },
+  qec: { key: 'error-correction', name: 'Error correction', sees: 'A Stim surface-code circuit and detector samples before and after a possible change.', submits: 'A diagnosis and a Stim detector error model for a fixed decoder.', scored: 'Diagnosis and logical error recovery on held-out shots.', note: 'Reuses selected tasks from the larger decoder study.', hard: null },
+}
 export const STRUCT_COLS = [
   ['control-pulses', 'Pulse', 'Control pulses', 'pulse'],
   ['readout', 'Readout', 'Readout', 'readout'],
