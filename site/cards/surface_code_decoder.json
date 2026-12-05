@@ -1,0 +1,42 @@
+{
+  "id": "surface_code_decoder",
+  "slug": "decoder-task",
+  "bench": "qec",
+  "order": 50,
+  "state": "public",
+  "name": "Write a decoder",
+  "short": "Decoder",
+  "part": "qec",
+  "line": "Diagnose a noise change in a surface code, then write the decoder that copes with it.",
+  "question": "The agent gets a baseline quantum circuit in Stim and sample measurements from before and after a possible noise change. It diagnoses the change and writes a decoder that predicts whether each new run has a logical error.",
+  "gets": "A Stim circuit, labelled shots from before, unlabelled shots from after a possible change.",
+  "returns": "decoder.py, plus a diagnosis of the change.",
+  "grader": "The scorer runs decoder.py on a separate hidden test set and measures how much it reduces logical errors",
+  "pass_rule": "A task passes when the diagnosis is correct and the submitted decoder meets the recovery thresholds on held-out measurements.",
+  "tools": "Stim, PyMatching, the frozen task scorer",
+  "sources": [],
+  "docs": [
+    [
+      "Benchmark specification",
+      "docs/benchmark-spec-2026-11-01.md"
+    ],
+    [
+      "Failure taxonomy and trajectory examples",
+      "docs/failure-analysis/README.md"
+    ]
+  ],
+  "plot": {
+    "type": "effort"
+  },
+  "studies": {
+    "decoder": {},
+    "diagnose": {
+      "key": "error-correction",
+      "name": "Error correction",
+      "sees": "A Stim surface-code circuit and detector samples before and after a possible change.",
+      "submits": "A diagnosis and a Stim detector error model for a fixed decoder.",
+      "scored": "Diagnosis and logical error recovery on held-out shots.",
+      "note": "Reuses selected tasks from the larger decoder study."
+    }
+  }
+}

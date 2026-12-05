@@ -15,7 +15,7 @@ const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
 
 function unavailable(host) {
   const p = document.createElement('p')
-  p.textContent = 'The 3D chip needs WebGL, which this browser has switched off. The parts list below has the same four tasks.'
+  p.textContent = 'The 3D chip needs WebGL, which this browser has switched off. Pick a family from the parts list.'
   p.style.cssText = 'position:absolute;inset:0;margin:auto;height:max-content;max-width:34ch;padding:0 24px;text-align:center;color:var(--ink-2)'
   host.appendChild(p)
   return { select() {}, home() {}, setVisible() {} }

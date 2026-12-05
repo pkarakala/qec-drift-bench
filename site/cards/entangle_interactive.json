@@ -1,0 +1,14 @@
+{
+  "id": "entangle_interactive",
+  "slug": "entangle",
+  "bench": "network",
+  "order": 110,
+  "state": "development",
+  "name": "Entanglement between two nodes",
+  "short": "Entanglement",
+  "part": "link",
+  "line": "Restore entanglement delivery between two memory nodes after fidelity drops.",
+  "question": "The fix is scored on link lengths the lab cannot run.",
+  "sources": [],
+  "studies": {}
+}

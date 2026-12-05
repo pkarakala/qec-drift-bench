@@ -1,0 +1,41 @@
+{
+  "id": "flux_distortion",
+  "slug": "flux",
+  "bench": "chip",
+  "order": 30,
+  "state": "public",
+  "name": "Flux line distortion",
+  "short": "Flux",
+  "part": "flux",
+  "line": "Find which stage of a flux line drifted from one step response, and undo its slow tails.",
+  "question": "The flux line smears every pulse with slow tails. From one step-response measurement, has the line drifted, which part, and what predistortion fixes it?",
+  "gets": "The nominal four-stage line model and the measured step response, 1 ns to 20 us, with its noise.",
+  "returns": "New predistortion stages, an optional FIR filter, and which stage changed or which new tail appeared.",
+  "changes": "One stage changes, a new tail appears, both, or a change no stage can describe.",
+  "grader": "Residual step-response error after the returned predistortion",
+  "tools": "Flux line simulator with the true filter stages",
+  "sources": [
+    [
+      "Rol 2020",
+      "1907.04818"
+    ],
+    [
+      "Hellings 2025",
+      "2503.04610"
+    ],
+    [
+      "Venkateswaran 2026",
+      "2604.15895"
+    ]
+  ],
+  "plot": {
+    "type": "step",
+    "instances": "flux"
+  },
+  "studies": {
+    "hard": {
+      "env": "flux_distortion",
+      "note": "A separate pilot, not in the workshop preprint."
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "id": "readout_drift",
+  "slug": "readout",
+  "bench": "chip",
+  "order": 10,
+  "state": "public",
+  "name": "Readout drift",
+  "short": "Readout",
+  "part": "readout",
+  "line": "Tell 0 from 1 again after the readout signal drifts. Refit only if something really moved.",
+  "question": "A qubit was read out and calibrated this morning. Has the IQ signal drifted since, and how? Refit the discriminator only if something really changed.",
+  "gets": "4,000 labelled calibration shots, and a few hundred new unlabelled shots from 8 runs, as points in the IQ plane.",
+  "returns": "A discriminator for each run, a changed call, the drift families and their sizes.",
+  "changes": "Phase rotation, phase ramp, gain drop, resonator shift, noise growth, T1 drop, and a change the device model does not describe.",
+  "grader": "State assignment error on fresh shots the agent never saw",
+  "tools": "NumPy and SciPy simulator of dispersive readout",
+  "sources": [
+    [
+      "Blais 2021",
+      "2005.12667"
+    ],
+    [
+      "Krantz 2019",
+      "1904.06560"
+    ],
+    [
+      "Google Quantum AI 2024",
+      "2408.13687"
+    ],
+    [
+      "Klimov 2018",
+      "1809.01043"
+    ]
+  ],
+  "plot": {
+    "type": "iq",
+    "instances": "readout"
+  },
+  "run": {
+    "command": "uv run python -Im qec_drift.readout_drift.evaluate --quick --tier hard --report report.json",
+    "doc": "docs/readout-release.md"
+  },
+  "studies": {
+    "hard": {
+      "env": "readout_drift"
+    },
+    "diagnose": {
+      "key": "readout",
+      "name": "Readout",
+      "sees": "Labeled calibration measurements and eight unlabeled IQ batches.",
+      "submits": "A drift diagnosis and Gaussian discriminator parameters.",
+      "scored": "State assignment error on held-out measurements.",
+      "note": "A revised version of the readout task, with matched inputs across models."
+    }
+  }
+}

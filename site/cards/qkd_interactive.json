@@ -1,0 +1,14 @@
+{
+  "id": "qkd_interactive",
+  "slug": "qkd",
+  "bench": "network",
+  "order": 100,
+  "state": "development",
+  "name": "QKD link",
+  "short": "QKD",
+  "part": "link",
+  "line": "Keep a decoy-state BB84 fiber link secure and productive after the hardware drifts.",
+  "question": "The agent ships link settings and the secret key rate it certifies. A claim above what the true device allows scores zero.",
+  "sources": [],
+  "studies": {}
+}

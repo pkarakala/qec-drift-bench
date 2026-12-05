@@ -1,0 +1,103 @@
+/* Family pages, study pages, method and cite: the document styles, the task diagram, the
+   instance viewer, and the classes that charts.js draws with. */
+.doc { padding-top: 22px; padding-bottom: 10px }
+.doc .strip, .doc .viewer, .doc .blk, .doc .flowh, .doc .steps { max-width: 1100px }
+.doc .chart { max-width: 1000px }
+.doc .copyrow, .doc section > pre { max-width: 1100px }
+.doc h1 { font: 500 clamp(24px, 3vw, 34px)/1.15 var(--f-mono); letter-spacing: -0.01em; text-transform: uppercase; margin: 6px 0 10px; text-wrap: balance }
+.doc h1:focus { outline: none }
+.doc .lede { font-size: 16.5px; color: var(--ink-2); margin: 0 0 18px; max-width: 70ch }
+.doc p { max-width: 76ch; margin: 0 0 12px }
+.doc section { margin-top: 30px }
+.doc h2 { font: 500 12.5px var(--f-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--acc); margin: 0 0 12px; padding-top: 12px; border-top: 1px solid var(--rule) }
+.doc h3 { font: 600 15px var(--f-ui); margin: 0 0 6px }
+.doc h3 small { font: 12px var(--f-mono); color: var(--ink-2); margin-left: 8px; font-weight: 400 }
+.doc h4 { font: 600 13px var(--f-ui); margin: 18px 0 8px; color: var(--ink) }
+.doc .kick { margin: 0; font: 500 12px var(--f-mono); color: var(--ink-2); letter-spacing: 0.03em; display: flex; align-items: center; gap: 7px }
+.doc code { background: var(--panel); padding: 0 4px }
+.crumb { font: 12px var(--f-mono); color: var(--ink-2); margin: 0 0 14px; letter-spacing: 0.03em }
+.crumb i { font-style: normal; margin: 0 7px; color: var(--muted) }
+.q { font-size: 15.5px }
+.src { font-size: 13px; color: var(--ink-2) }
+.blk { border: 1px solid var(--rule); background: var(--sheet); padding: 16px 16px 8px; margin-bottom: 14px }
+.blk .scroll { margin: 0 -16px } .blk .foot { padding: 0 }
+.blk .lb td:first-child, .blk .lb th:first-child { padding-left: 16px }
+.doc > .scroll, .doc section > .scroll { border: 1px solid var(--rule); background: var(--sheet) }
+.doc .lb tr:last-child td { border-bottom: 0 }
+.doc > .foot, .doc section > .foot { padding: 0 }
+.foot.lede { margin: 0 0 12px; font-size: 14.5px; color: var(--ink) }
+.board .foot.lede { padding-top: 2px }
+.sub { display: block; font: 11px var(--f-mono); color: var(--ink-2) }
+
+/* The summary strip under a family's title, as on a processor's detail page. */
+.strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0; margin: 0 0 6px; border: 1px solid var(--rule); background: var(--sheet) }
+.strip div { padding: 10px 14px; border-right: 1px solid var(--rule); margin-right: -1px; border-bottom: 1px solid var(--rule); margin-bottom: -1px }
+.strip dt { font: 500 11px var(--f-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2) }
+.strip dd { margin: 3px 0 0; font-size: 14px } .strip .n { width: 18px; height: 18px; font-size: 10px; margin-right: 6px; vertical-align: 1px } .strip dd b { font: 500 16px var(--f-mono); color: var(--acc) }
+
+.facts { display: grid; grid-template-columns: 11em minmax(0, 1fr); gap: 8px 16px; margin: 14px 0; font-size: 14px }
+.facts.wide { grid-template-columns: 14em minmax(0, 1fr) }
+.facts dt { font-weight: 600 } .facts dd { margin: 0; color: var(--ink-2) }
+.facts dd b { color: var(--ink); font-family: var(--f-mono); font-weight: 500 }
+/* The task diagram: boxes joined by arrows, one row on wide screens, one column on phones. */
+.flowh { display: grid; grid-template-columns: minmax(0, 1fr) 22px minmax(0, 1fr) 22px minmax(0, 1fr) 22px minmax(0, 1fr); align-items: stretch; font-size: 13px; line-height: 1.45; margin: 12px 0 }
+.flowh.n3 { grid-template-columns: minmax(0, 1fr) 22px minmax(0, 1fr) 22px minmax(0, 1fr) }
+.flowh .fb { border: 1px solid var(--edge); background: var(--sheet); padding: 10px 12px; color: var(--ink-2) }
+.blk .flowh .fb { background: var(--bg) }
+.flowh .fb b { display: block; margin-bottom: 3px; color: var(--ink); font-weight: 600 }
+.flowh .fb.you { border-color: var(--acc) } .flowh .fb.hid { border-style: dashed }
+.flowh .arr { position: relative } .flowh .arr::before { content: ""; position: absolute; left: 3px; right: 6px; top: 50%; border-top: 1px solid var(--ink-2) }
+.flowh .arr::after { content: ""; position: absolute; right: 2px; top: calc(50% - 4px); border: 4.5px solid transparent; border-left: 6px solid var(--ink-2); border-right: 0 }
+pre { background: var(--sheet); border: 1px solid var(--rule); padding: 10px 12px; overflow-x: auto; margin: 0; line-height: 1.5; font-size: 12.5px }
+.copyrow { display: flex; gap: 8px; align-items: flex-start; margin: 0 0 12px } .copyrow pre { flex: 1 } .copyrow .act { cursor: pointer; white-space: nowrap }
+.bars { display: grid; grid-template-columns: minmax(8em, 12em) minmax(0, 1fr) 4.4em; gap: 4px 10px; align-items: center; font-size: 13px; margin-bottom: 12px }
+.bars .tk { background: var(--track); height: 10px } .bars i { display: block; height: 100%; background: var(--c, var(--ink-2)) }
+.bars span:nth-child(3n) { font-family: var(--f-mono); text-align: right }
+.viewer { display: grid; gap: 10px; border: 1px solid var(--rule); background: var(--sheet); padding: 12px 14px }
+.viewer .src { margin: 0 }
+.vbar { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center }
+.vbar .tg button { min-width: 34px; text-align: center; font: 500 12px var(--f-mono) } .vbar .act { cursor: pointer; padding: 5px 11px; font-size: 12px }
+.truth { font: 13px var(--f-mono); color: var(--acc) }
+.vcanvas { width: 100%; height: 360px; display: block; background: var(--sheet) }
+.panels { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0 0 14px }
+.panels figure { margin: 0 } .panels canvas { display: block; width: 100%; height: 150px }
+.panels figcaption { font: 12px var(--f-mono); color: var(--ink-2); padding: 2px 0 0 30px }
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 4px 0 }
+.steps div { border: 1px solid var(--rule); background: var(--sheet); padding: 12px 14px } .steps p { margin: 0; font-size: 13.5px; color: var(--ink-2) }
+.steps p.st { font: 600 15px var(--f-ui); color: var(--ink); margin-bottom: 6px }
+.list { margin: 0 0 12px; padding-left: 1.1em; display: grid; gap: 5px; font-size: 14px; color: var(--ink-2); max-width: 80ch }
+.changes { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; font-size: 13.5px; max-width: 86ch }
+.changes li { display: grid; grid-template-columns: 7.5em 1fr; gap: 12px } .changes time { font: 12.5px var(--f-mono); color: var(--ink-2) }
+.pn { display: flex; justify-content: space-between; gap: 12px; margin-top: 34px; padding-top: 14px; border-top: 1px solid var(--rule); font: 500 13px var(--f-mono) }
+.pn a { text-decoration: none; overflow-wrap: anywhere }
+.crumb, .doc .kick, .doc h1 { overflow-wrap: anywhere } .pn a:hover { color: var(--acc) } .pn a:last-child { text-align: right } .pn small { display: block; font: 11px var(--f-mono); color: var(--ink-2); letter-spacing: 0.05em; text-transform: uppercase }
+.parts li.on { background: var(--panel) } .parts li.on > .n { background: var(--acc-fill); color: var(--acc-ink) }
+.tile .rng { position: relative; display: block; height: 10px; margin: 3px 0 2px }
+.tile .rng i { position: absolute; top: 4px; height: 2px; background: var(--ink-2) } .tile .rng u { position: absolute; top: 1px; width: 2px; height: 8px; background: var(--ink) }
+.tile .rng s { position: absolute; top: -1px; bottom: -1px; border-left: 1px dashed var(--acc) }
+.tile code { display: flex; align-items: center; gap: 5px }
+.lb sup { font: 10px var(--f-mono); color: var(--acc); margin-left: 1px }
+
+/* Classes that charts.js draws with. */
+.chart { margin: 4px 0 12px } .chart svg { display: block; overflow: visible; max-width: 100% }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font: 11.5px var(--f-mono); color: var(--ink-2); margin-top: 6px }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: -1px } .legend i.sq { border-radius: 0 }
+.fp-grid { stroke: var(--rule) } .fp-tick { font: 10.5px var(--f-mono); fill: var(--ink-2) } .fp-axis { font: 11.5px var(--f-mono); fill: var(--ink-2) }
+.fp-easy { fill: color-mix(in srgb, var(--ink) 6%, transparent) } .fp-bar { stroke: var(--acc); stroke-width: 1; stroke-dasharray: 5 3 }
+.fp-task { font: 600 13px var(--f-ui); fill: var(--ink) } .fp-status { font: 12px var(--f-mono) } .fp-status.in { fill: var(--ink-2) } .fp-status.out { fill: var(--muted) }
+.fp-arm { font: 12.5px var(--f-ui); fill: var(--ink-2) }
+.fp-ci { stroke: var(--ink); stroke-width: 1.5 } .fp-ci.floor { stroke: var(--muted) } .fp-ci.ref { stroke: var(--ink-2) }
+.fp-pt.agent { fill: var(--ink) } .fp-pt.floor { fill: var(--muted) } .fp-pt.ref { fill: var(--sheet); stroke: var(--ink); stroke-width: 1.5 }
+.fp-val { font: 11px var(--f-mono); fill: var(--ink-2) }
+
+@media (max-width: 960px) {
+  .flowh, .flowh.n3 { grid-template-columns: minmax(0, 1fr) } .flowh .arr { height: 18px }
+  .flowh .arr::before { left: 50%; right: auto; top: 2px; bottom: 6px; border-top: 0; border-left: 1px solid var(--ink-2) }
+  .flowh .arr::after { left: calc(50% - 4px); right: auto; top: auto; bottom: 1px; border: 4.5px solid transparent; border-top: 6px solid var(--ink-2); border-bottom: 0 }
+  .steps { grid-template-columns: minmax(0, 1fr) } .panels { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+}
+@media (max-width: 720px) {
+  .facts, .facts.wide { grid-template-columns: minmax(0, 1fr); gap: 2px } .facts dd { margin-bottom: 8px }
+  .bars { grid-template-columns: minmax(0, 7.5em) minmax(0, 1fr) 4em } .copyrow { flex-direction: column } .copyrow pre { width: 100% }
+  .changes li { grid-template-columns: minmax(0, 1fr); gap: 0 }
+}

@@ -190,13 +190,13 @@ export function drawQec(canvas, inst) {
   const maxd = Math.max(0.004, ...stabs.map((s) => Math.abs(s.d)))
   const narrow = w < 600
   const size = narrow ? Math.min(w - 64, h / 2 - 40) : Math.min(h - 70, w * 0.42)
-  const cell = size / 6
+  const cell = size / 8 // the patch spans 6 cells and each diamond reaches one more on every side
   const ox = 48
   const oy = 30
-  const P = (x, y) => [ox + x * cell, oy + y * cell]
+  const P = (x, y) => [ox + (x + 1) * cell, oy + (y + 1) * cell]
   g.fillStyle = css('--ink-2')
   g.textBaseline = 'bottom'
-  g.fillText('Change in stabiliser firing rate, new batch vs labelled batch', ox, oy - 8)
+  g.fillText('Stabiliser firing rate, now against before', ox, oy - 8)
   for (const s of stabs) {
     const [x, y] = P(s.x, s.y)
     const t = Math.min(1, Math.abs(s.d) / maxd)
@@ -215,7 +215,7 @@ export function drawQec(canvas, inst) {
   }
   g.fillStyle = css('--ink-2')
   g.textBaseline = 'top'
-  g.fillText(`colour: fires more, grey: fires less; full scale +-${(maxd * 100).toFixed(2)} points`, ox, oy + 6 * cell + 14)
+  g.fillText(`colour: more, grey: less, full scale ${(maxd * 100).toFixed(2)} points`, ox, oy + size + 8)
   // Firing rate over the batch, 25 windows of 2,000 shots.
   const box = narrow ? { x: 56, y: oy + size + 80, w: w - 72, h: h - (oy + size + 80) - 44 } : { x: ox + size + 84, y: 30, w: w - (ox + size + 84) - 16, h: h - 76 }
   if (box.w < 120) return

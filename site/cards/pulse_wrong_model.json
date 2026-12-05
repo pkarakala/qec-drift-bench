@@ -1,0 +1,52 @@
+{
+  "id": "pulse_wrong_model",
+  "slug": "pulse",
+  "bench": "chip",
+  "order": 20,
+  "state": "public",
+  "name": "Control pulse under a wrong model",
+  "short": "Pulse",
+  "part": "pulse",
+  "line": "Fix a 6 ns X gate when the drive line or the qubit no longer matches its design model.",
+  "question": "Ship a 6 ns X gate for a transmon. Is the design model still right, or has the drive line or the qubit moved since the pulse was designed?",
+  "gets": "The design model and its DRAG pulse, a Rabi sweep, a Ramsey trace and an amplified-error check.",
+  "returns": "Twelve complex pulse samples and a diagnosis: drive scale, frequency shift, compression, or something else.",
+  "changes": "Drive gain, qubit frequency by tens of kHz, a drive line that compresses at high amplitude, and a change outside the model.",
+  "grader": "Gate error of the returned pulse on the simulated device",
+  "tools": "Transmon simulator with the true drive line",
+  "sources": [
+    [
+      "Koch 2007",
+      "cond-mat/0703002"
+    ],
+    [
+      "Motzoi 2009",
+      "0901.0534"
+    ],
+    [
+      "McKay 2017",
+      "1612.00858"
+    ],
+    [
+      "Lazar 2023",
+      "2212.01077"
+    ]
+  ],
+  "plot": {
+    "type": "sweep",
+    "instances": "pulse"
+  },
+  "studies": {
+    "hard": {
+      "env": "pulse_wrong_model"
+    },
+    "diagnose": {
+      "key": "control-pulses",
+      "name": "Control pulses",
+      "sees": "A nominal transmon model, a control pulse, and calibration traces.",
+      "submits": "A drift diagnosis and a revised X-gate pulse.",
+      "scored": "Gate error on the simulated device.",
+      "note": "A revised version of the control-pulse task, with matched inputs across models."
+    }
+  }
+}

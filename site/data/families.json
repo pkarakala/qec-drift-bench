@@ -1,0 +1,337 @@
+{
+ "version": "v0.1 preview",
+ "benches": [
+  {
+   "id": "chip",
+   "name": "Chip",
+   "line": "Calibration under drift: readout, control pulses, flux lines."
+  },
+  {
+   "id": "qec",
+   "name": "QEC",
+   "line": "Error correction under drift: diagnose the change, then repair or write the decoder."
+  },
+  {
+   "id": "network",
+   "name": "Network",
+   "line": "QKD links, entanglement distribution and repeaters. In development.",
+   "plan": "network",
+   "dev_note": "Each network family gives the agent a lab, a catalogue of experiments and a budget of lab time."
+  }
+ ],
+ "parts": [
+  {
+   "id": "readout",
+   "label": "Readout resonators and feedline"
+  },
+  {
+   "id": "pulse",
+   "label": "XY drive lines"
+  },
+  {
+   "id": "flux",
+   "label": "Flux bias lines and SQUIDs"
+  },
+  {
+   "id": "qec",
+   "label": "Surface-code lattice, 17 qubits"
+  },
+  {
+   "id": "link",
+   "label": "Fibre link to a second node",
+   "off_chip": true
+  }
+ ],
+ "staging": {
+  "count": 8,
+  "as_of": "2026-12-01",
+  "note": "more families are in staging and are not public yet"
+ },
+ "families": [
+  {
+   "id": "readout_drift",
+   "slug": "readout",
+   "bench": "chip",
+   "order": 10,
+   "state": "public",
+   "name": "Readout drift",
+   "short": "Readout",
+   "part": "readout",
+   "line": "Tell 0 from 1 again after the readout signal drifts. Refit only if something really moved.",
+   "question": "A qubit was read out and calibrated this morning. Has the IQ signal drifted since, and how? Refit the discriminator only if something really changed.",
+   "gets": "4,000 labelled calibration shots, and a few hundred new unlabelled shots from 8 runs, as points in the IQ plane.",
+   "returns": "A discriminator for each run, a changed call, the drift families and their sizes.",
+   "changes": "Phase rotation, phase ramp, gain drop, resonator shift, noise growth, T1 drop, and a change the device model does not describe.",
+   "grader": "State assignment error on fresh shots the agent never saw",
+   "tools": "NumPy and SciPy simulator of dispersive readout",
+   "sources": [
+    [
+     "Blais 2021",
+     "2005.12667"
+    ],
+    [
+     "Krantz 2019",
+     "1904.06560"
+    ],
+    [
+     "Google Quantum AI 2024",
+     "2408.13687"
+    ],
+    [
+     "Klimov 2018",
+     "1809.01043"
+    ]
+   ],
+   "plot": {
+    "type": "iq",
+    "instances": "readout"
+   },
+   "run": {
+    "command": "uv run python -Im qec_drift.readout_drift.evaluate --quick --tier hard --report report.json",
+    "doc": "docs/readout-release.md"
+   },
+   "studies": {
+    "hard": {
+     "env": "readout_drift"
+    },
+    "diagnose": {
+     "key": "readout",
+     "name": "Readout",
+     "sees": "Labeled calibration measurements and eight unlabeled IQ batches.",
+     "submits": "A drift diagnosis and Gaussian discriminator parameters.",
+     "scored": "State assignment error on held-out measurements.",
+     "note": "A revised version of the readout task, with matched inputs across models."
+    }
+   },
+   "part_label": "Readout resonators and feedline"
+  },
+  {
+   "id": "pulse_wrong_model",
+   "slug": "pulse",
+   "bench": "chip",
+   "order": 20,
+   "state": "public",
+   "name": "Control pulse under a wrong model",
+   "short": "Pulse",
+   "part": "pulse",
+   "line": "Fix a 6 ns X gate when the drive line or the qubit no longer matches its design model.",
+   "question": "Ship a 6 ns X gate for a transmon. Is the design model still right, or has the drive line or the qubit moved since the pulse was designed?",
+   "gets": "The design model and its DRAG pulse, a Rabi sweep, a Ramsey trace and an amplified-error check.",
+   "returns": "Twelve complex pulse samples and a diagnosis: drive scale, frequency shift, compression, or something else.",
+   "changes": "Drive gain, qubit frequency by tens of kHz, a drive line that compresses at high amplitude, and a change outside the model.",
+   "grader": "Gate error of the returned pulse on the simulated device",
+   "tools": "Transmon simulator with the true drive line",
+   "sources": [
+    [
+     "Koch 2007",
+     "cond-mat/0703002"
+    ],
+    [
+     "Motzoi 2009",
+     "0901.0534"
+    ],
+    [
+     "McKay 2017",
+     "1612.00858"
+    ],
+    [
+     "Lazar 2023",
+     "2212.01077"
+    ]
+   ],
+   "plot": {
+    "type": "sweep",
+    "instances": "pulse"
+   },
+   "studies": {
+    "hard": {
+     "env": "pulse_wrong_model"
+    },
+    "diagnose": {
+     "key": "control-pulses",
+     "name": "Control pulses",
+     "sees": "A nominal transmon model, a control pulse, and calibration traces.",
+     "submits": "A drift diagnosis and a revised X-gate pulse.",
+     "scored": "Gate error on the simulated device.",
+     "note": "A revised version of the control-pulse task, with matched inputs across models."
+    }
+   },
+   "part_label": "XY drive lines"
+  },
+  {
+   "id": "flux_distortion",
+   "slug": "flux",
+   "bench": "chip",
+   "order": 30,
+   "state": "public",
+   "name": "Flux line distortion",
+   "short": "Flux",
+   "part": "flux",
+   "line": "Find which stage of a flux line drifted from one step response, and undo its slow tails.",
+   "question": "The flux line smears every pulse with slow tails. From one step-response measurement, has the line drifted, which part, and what predistortion fixes it?",
+   "gets": "The nominal four-stage line model and the measured step response, 1 ns to 20 us, with its noise.",
+   "returns": "New predistortion stages, an optional FIR filter, and which stage changed or which new tail appeared.",
+   "changes": "One stage changes, a new tail appears, both, or a change no stage can describe.",
+   "grader": "Residual step-response error after the returned predistortion",
+   "tools": "Flux line simulator with the true filter stages",
+   "sources": [
+    [
+     "Rol 2020",
+     "1907.04818"
+    ],
+    [
+     "Hellings 2025",
+     "2503.04610"
+    ],
+    [
+     "Venkateswaran 2026",
+     "2604.15895"
+    ]
+   ],
+   "plot": {
+    "type": "step",
+    "instances": "flux"
+   },
+   "studies": {
+    "hard": {
+     "env": "flux_distortion",
+     "note": "A separate pilot, not in the workshop preprint."
+    }
+   },
+   "part_label": "Flux bias lines and SQUIDs"
+  },
+  {
+   "id": "qec_drift_d3",
+   "slug": "qec",
+   "bench": "qec",
+   "order": 40,
+   "state": "public",
+   "name": "Error-correction drift",
+   "short": "QEC",
+   "part": "qec",
+   "line": "From syndromes alone, find which qubit or coupler got noisier and give the decoder the right model.",
+   "question": "A distance-3 surface code decodes with a nominal noise model. From syndromes alone: did the device change, what changed, and what is the right model now?",
+   "gets": "The Stim circuit, 50,000 labelled shots from before and 50,000 unlabelled shots from now.",
+   "returns": "A detector error model that PyMatching decodes, and a diagnosis: kind, qubit, factor, onset.",
+   "changes": "A hot qubit, a hot coupler, a decaying burst, a switching TLS, and a change outside the listed kinds.",
+   "grader": "Diagnosis, and logical errors avoided on held-out shots",
+   "tools": "Stim circuits and PyMatching",
+   "sources": [
+    [
+     "Bhardwaj 2025",
+     "2511.09491"
+    ],
+    [
+     "Takou 2026",
+     "2606.11496"
+    ],
+    [
+     "Burnett 2019",
+     "1901.04417"
+    ],
+    [
+     "McEwen 2024",
+     "2402.15644"
+    ]
+   ],
+   "plot": {
+    "type": "lattice",
+    "instances": "qec"
+   },
+   "studies": {
+    "hard": {
+     "env": "qec_drift_d3"
+    }
+   },
+   "part_label": "Surface-code lattice, 17 qubits"
+  },
+  {
+   "id": "surface_code_decoder",
+   "slug": "decoder-task",
+   "bench": "qec",
+   "order": 50,
+   "state": "public",
+   "name": "Write a decoder",
+   "short": "Decoder",
+   "part": "qec",
+   "line": "Diagnose a noise change in a surface code, then write the decoder that copes with it.",
+   "question": "The agent gets a baseline quantum circuit in Stim and sample measurements from before and after a possible noise change. It diagnoses the change and writes a decoder that predicts whether each new run has a logical error.",
+   "gets": "A Stim circuit, labelled shots from before, unlabelled shots from after a possible change.",
+   "returns": "decoder.py, plus a diagnosis of the change.",
+   "grader": "The scorer runs decoder.py on a separate hidden test set and measures how much it reduces logical errors",
+   "pass_rule": "A task passes when the diagnosis is correct and the submitted decoder meets the recovery thresholds on held-out measurements.",
+   "tools": "Stim, PyMatching, the frozen task scorer",
+   "sources": [],
+   "docs": [
+    [
+     "Benchmark specification",
+     "docs/benchmark-spec-2026-11-01.md"
+    ],
+    [
+     "Failure taxonomy and trajectory examples",
+     "docs/failure-analysis/README.md"
+    ]
+   ],
+   "plot": {
+    "type": "effort"
+   },
+   "studies": {
+    "decoder": {},
+    "diagnose": {
+     "key": "error-correction",
+     "name": "Error correction",
+     "sees": "A Stim surface-code circuit and detector samples before and after a possible change.",
+     "submits": "A diagnosis and a Stim detector error model for a fixed decoder.",
+     "scored": "Diagnosis and logical error recovery on held-out shots.",
+     "note": "Reuses selected tasks from the larger decoder study."
+    }
+   },
+   "part_label": "Surface-code lattice, 17 qubits"
+  },
+  {
+   "id": "qkd_interactive",
+   "slug": "qkd",
+   "bench": "network",
+   "order": 100,
+   "state": "development",
+   "name": "QKD link",
+   "short": "QKD",
+   "part": "link",
+   "line": "Keep a decoy-state BB84 fiber link secure and productive after the hardware drifts.",
+   "question": "The agent ships link settings and the secret key rate it certifies. A claim above what the true device allows scores zero.",
+   "sources": [],
+   "studies": {},
+   "part_label": "Fibre link to a second node"
+  },
+  {
+   "id": "entangle_interactive",
+   "slug": "entangle",
+   "bench": "network",
+   "order": 110,
+   "state": "development",
+   "name": "Entanglement between two nodes",
+   "short": "Entanglement",
+   "part": "link",
+   "line": "Restore entanglement delivery between two memory nodes after fidelity drops.",
+   "question": "The fix is scored on link lengths the lab cannot run.",
+   "sources": [],
+   "studies": {},
+   "part_label": "Fibre link to a second node"
+  },
+  {
+   "id": "repeater_interactive",
+   "slug": "repeater",
+   "bench": "network",
+   "order": 120,
+   "state": "development",
+   "name": "Repeater tuning",
+   "short": "Repeater",
+   "part": "link",
+   "line": "Tune a purification and cutoff policy for a repeater chain.",
+   "question": "The lab runs single segments. The score is on the full chain.",
+   "sources": [],
+   "studies": {},
+   "part_label": "Fibre link to a second node"
+  }
+ ]
+}

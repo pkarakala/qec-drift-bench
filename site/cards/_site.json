@@ -1,0 +1,50 @@
+{
+  "version": "v0.1 preview",
+  "benches": [
+    {
+      "id": "chip",
+      "name": "Chip",
+      "line": "Calibration under drift: readout, control pulses, flux lines."
+    },
+    {
+      "id": "qec",
+      "name": "QEC",
+      "line": "Error correction under drift: diagnose the change, then repair or write the decoder."
+    },
+    {
+      "id": "network",
+      "name": "Network",
+      "line": "QKD links, entanglement distribution and repeaters. In development.",
+      "plan": "network",
+      "dev_note": "Each network family gives the agent a lab, a catalogue of experiments and a budget of lab time."
+    }
+  ],
+  "parts": [
+    {
+      "id": "readout",
+      "label": "Readout resonators and feedline"
+    },
+    {
+      "id": "pulse",
+      "label": "XY drive lines"
+    },
+    {
+      "id": "flux",
+      "label": "Flux bias lines and SQUIDs"
+    },
+    {
+      "id": "qec",
+      "label": "Surface-code lattice, 17 qubits"
+    },
+    {
+      "id": "link",
+      "label": "Fibre link to a second node",
+      "off_chip": true
+    }
+  ],
+  "staging": {
+    "count": 8,
+    "as_of": "2026-12-01",
+    "note": "more families are in staging and are not public yet"
+  }
+}

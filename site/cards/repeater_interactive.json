@@ -1,0 +1,14 @@
+{
+  "id": "repeater_interactive",
+  "slug": "repeater",
+  "bench": "network",
+  "order": 120,
+  "state": "development",
+  "name": "Repeater tuning",
+  "short": "Repeater",
+  "part": "link",
+  "line": "Tune a purification and cutoff policy for a repeater chain.",
+  "question": "The lab runs single segments. The score is on the full chain.",
+  "sources": [],
+  "studies": {}
+}
