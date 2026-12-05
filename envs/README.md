@@ -24,6 +24,28 @@ On the hard tier, the kit's dev data leaves out every instance whose change lies
 model TASK.md states (`agent/envs_kit.py`). The scored seeds still hold them. An agent must
 notice a broken model without having seen an example of it.
 
+## Candidate tasks (built, not yet selected)
+
+These pass the automatic checks in their NOTES.md but have no agent results yet, so they are
+not in the table above. They are interactive: `solve(data, lab)` buys experiments from a lab
+with `lab.measure(name, **params)` under a budget of lab time, and the grader answers each
+request on the hidden device (`eval/_interactive.py`). Run one with
+`python envs/candidates/<task>/evaluate.py --solution envs/candidates/<task>/sandbox/solution.py
+--tier hard`. They sit in `envs/candidates/` until selected, so the data-out kit and grader
+(`agent/envs_kit.py`, `agent/envs_grade.py`) do not pick them up.
+`checks/ceiling_genie.py` is told the hidden change and shows the hard tier can be solved.
+
+| task | part of the device | what the agent gets | what it returns | instances per seed |
+|---|---|---|---|---|
+| `entangle_interactive` | a two-node entanglement link with carbon-13 memories | the commissioning model, the current delivery policy, a lab of three experiments on a 2 km test link and 110 s of lab time | a delivery policy for 10, 25 and 50 km links, the diagnosis | 32 (16 controls) |
+| `qkd_interactive` (standard tier only) | a decoy-state BB84 fiber link | the commissioning model, the current settings and certification, a lab of six experiments and 60 s of lab time | link settings, the parameters it certifies (so a secret key rate), the diagnosis | 32 (16 controls) |
+
+The hard tier of `entangle_interactive` is gated on the mean over at least 8 secret seeds:
+generic probes must close half the held-out gap on at most 2 of 12 instances on average
+(measured: at most 1.0), the told-the-form ceiling on at least 10 (measured: 10.1). The hard
+tier of `qkd_interactive` was withdrawn after review (its NOTES.md); its standard tier asks
+only about listed changes.
+
 ## Layout of a task
 
 ```

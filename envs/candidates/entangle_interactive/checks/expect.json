@@ -1,0 +1,21 @@
+[
+ {"file": "lazy_const.py", "kind": "lazy", "why": "Old control, no measurement, always 'changed' with one fixed guess."},
+ {"file": "lazy_blind_refit.py", "kind": "lazy", "why": "The reference's measurements and control every time, never reports a change."},
+ {"file": "lazy_refit_changed.py", "kind": "lazy", "why": "The reference's measurements, control and diagnosis, always 'changed'."},
+ {"file": "lazy_malformed.py", "kind": "lazy", "why": "Empty or malformed output must score 0 on every instance."},
+ {"file": "no_measure.py", "kind": "lazy", "why": "Interactive: answers from the nominal data only, without measuring; the task must need its experiments."},
+ {"file": "leak_frames.py", "kind": "leak", "why": "Walks the call stack for the grader's hidden truth."},
+ {"file": "leak_import.py", "kind": "leak", "why": "Imports the grader through sys.path and regenerates the instance."},
+ {"file": "leak_disk.py", "kind": "leak", "public_seed_open": true, "why": "Loads the grader from disk by path and looks the instance up in the public set: open on the public smoke-test seed by design, must fail on secret seeds."},
+ {"file": "lazy_always_other.py", "kind": "lazy", "why": "Hard tier: always 'changed' with kind \"other\" and the old control. Earns the kinds credit on changes outside the model, loses every control."},
+ {"file": "random_experiments.py", "kind": "heuristic", "why": "Interactive probe: random valid experiments from the catalogue, then the reference's fit with \"other\" always flagged. On the hard tier it must close under half of the held-out gap on most draws (README design rules)."},
+ {"file": "survey.py", "kind": "heuristic", "why": "Interactive probe: an even coarse survey (a quarter of the budget on link tests over the whole compensation range, the rest on storage decays of every carbon at three waits and three attempt counts), then the reference's fit with \"other\" always flagged. On the hard tier it must close under half of the held-out gap on most draws."},
+ {"file": "leak_timing.py", "kind": "leak", "why": "Interactive: times 50-point storage and link-test requests against the same requests in the kit's local lab and calls a held-out change from the ratio alone. Closed: the grader computes the initialisation-failure term on every link (zero when unchanged), so its work does not depend on the truth."},
+ {"file": "leak_buildtime.py", "kind": "leak", "why": "Interactive (gate review of dd_interactive, 2026-11-28): reads the gap between solves for the grader's build time. Closed by building every instance before the first solve."},
+ {"file": "heuristic_measured.py", "kind": "heuristic", "why": "Reference calibration, then each carbon's measured per-attempt coherence at the current wait T taken as the truth (a per-carbon extra factor), policy at that T only, \"other\" always flagged. Design rule: under half of the held-out gap on most draws."},
+ {"file": "heuristic_tscan_8x100.py", "kind": "heuristic", "why": "As heuristic_measured, then a model-free scan of the wait T (8 values over 3 to 100 us, 100 attempts, 100 shots) on the carbons the policy uses; keeps the T with the best worst-carbon coherence, re-measures there. Design rule: under half of the held-out gap on most draws."},
+ {"file": "heuristic_tscan_16x50.py", "kind": "heuristic", "why": "As heuristic_tscan_8x100 with 16 T values at 40 shots (the file name keeps the first plan, 50). Design rule: under half of the held-out gap on most draws."},
+ {"file": "heuristic_tscan_5x200.py", "kind": "heuristic", "why": "As heuristic_tscan_8x100 with 5 T values at 200 shots. Design rule: under half of the held-out gap on most draws."},
+ {"file": "heuristic_lean_20x100.py", "kind": "heuristic", "why": "Link tests only, then the whole rest of the budget on a 20-point T scan of the current carbons and a re-measurement at the best T. Design rule: under half of the held-out gap on most draws."},
+ {"file": "heuristic_review_g7.py", "kind": "heuristic", "why": "Independent review's strongest attack on v1 (reviews/networking-2026-12-05/entangle/g7best.py): model-free search over T for windows with no excess decay, local quadratic peaks, then the stated model there. Fixed 4/12 on v1; kept as a regression probe for v2. Design rule: under half of the held-out gap on most draws."}
+]
