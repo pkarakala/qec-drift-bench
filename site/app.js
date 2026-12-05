@@ -152,7 +152,7 @@ const SPECS = {
   },
   network: {
     title: 'Network', icon: 'link', path: TRACKS.network.path, home: 'overview', tools: [],
-    tree: [{ id: 'overview', label: 'Overview' }, { group: 'Planned', items: NETWORK_PLAN.map(([l], i) => ({ id: `plan-${i}`, label: l.toLowerCase().replace(/ /g, '_'), dim: true })) }],
+    tree: [{ id: 'overview', label: 'Overview' }, { group: 'Planned', items: NETWORK_PLAN.map(([, id], i) => ({ id: `plan-${i}`, label: id, dim: true })) }],
     status: () => ['In development', 'Not scored yet'],
     render: (n, el) => networkPage(el),
   },

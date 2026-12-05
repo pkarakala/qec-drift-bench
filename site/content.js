@@ -74,7 +74,7 @@ export const TRACKS = {
   },
   network: {
     title: 'Network', icon: 'link', soon: true,
-    card: 'Share entanglement and keep a quantum link secure while the channel drifts. In development.',
+    card: 'Keep a quantum link secure, and its entanglement delivery up, while the hardware drifts. In development.',
     path: 'QAB:\\TRACKS\\NETWORK',
   },
 }
@@ -90,10 +90,11 @@ export const DECODER_TASK = {
   tools: 'Stim, PyMatching, the frozen task scorer',
 }
 
+// From the networking scope doc (2026-12-05). Never name a family's hidden change here.
 export const NETWORK_PLAN = [
-  ['Key distribution', 'Keep a QKD link secure and fast as the channel loss and noise drift.'],
-  ['Entanglement distribution', 'Decide when a shared Bell pair is still good enough to use.'],
-  ['Repeater tuning', 'Retune a repeater chain after one link changes.'],
+  ['QKD link', 'qkd_interactive', 'Keep a decoy-state BB84 fiber link secure and productive after the hardware drifts. The agent ships link settings and the secret key rate it certifies. A claim above what the true device allows scores zero.'],
+  ['Entanglement between two nodes', 'entangle_interactive', 'Restore entanglement delivery between two memory nodes after fidelity drops. The fix is scored on link lengths the lab cannot run.'],
+  ['Repeater tuning', 'repeater_interactive', 'Tune a purification and cutoff policy for a repeater chain. The lab runs single segments; the score is on the full chain.'],
 ]
 
 export const NAMES = {

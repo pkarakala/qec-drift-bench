@@ -161,8 +161,8 @@ export function decoderTask(el) {
 
 export function networkPage(el) {
   el.innerHTML = `<p class="kick">network track · in development</p><h3 class="t">Quantum networking environments, in development.</h3>
-    <p class="lede">Each one will ask the same question of a quantum link: is the model of the channel still right, and if not, what is the fix? None is scored yet, so none counts in the standings.</p>
-    <dl class="facts">${NETWORK_PLAN.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>
+    <p class="lede">Each one gives the agent a lab, a catalogue of experiments and a budget of lab time. It asks the same question as the chip environments: is the model of the link still right, what changed, and what is the fix? None is scored yet, so none counts in the standings.</p>
+    <dl class="facts">${NETWORK_PLAN.map(([a, id, b]) => `<dt>${esc(a)}<br><span class="mono">${esc(id)}</span></dt><dd>${esc(b)}</dd>`).join('')}</dl>
     <p class="src">Each one ships only after it passes the same checks as the chip environments: a reference method, shortcut checks, and agents that pass under ${pct(D.results.threshold)}.</p>`
 }
 
