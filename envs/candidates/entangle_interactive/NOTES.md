@@ -258,3 +258,8 @@ expected on this tier. fix_gap is the fraction of the best rate recovered, a con
 and the genie estimates tau and p_init from a 110 s budget, so its setting lands near but not
 at the optimum. The change itself is identified: change_call 0.97, kinds 0.96, params 0.95.
 S1 and H1 to H3 wait on an agent batch and physicist review.
+
+Standard tier, same day: every automatic gate passes except A6 (sealed harness, pending as for
+every task). Reference 0.930 on the 10 paper seeds (standard error 0.009), trivial 0.500,
+reference on swapped data 0.215, every lazy and leak check at or under trivial on the check
+seeds. A10 best known per check: change_call 0.96, fix_gap 0.77, kinds 0.93, params 0.91.
