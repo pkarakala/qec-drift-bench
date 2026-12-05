@@ -1,0 +1,115 @@
+/* Floating windows, the explorer layout inside them, the content of an environment page, the
+   chart classes that charts.js draws with, and the narrow layouts. */
+.win.float { position: fixed; z-index: 500; width: min(1060px, calc(100vw - 40px)); height: min(780px, calc(100vh - var(--bar-h) - 40px)) }
+.win.float.max { left: 6px !important; top: 6px !important; width: calc(100vw - 12px); height: calc(100vh - var(--bar-h) - 12px) }
+.win.float .tb { cursor: move; touch-action: none }
+.win.float .wbody { flex: 1 1 auto; display: grid; grid-template-columns: 216px minmax(0, 1fr); overflow: hidden }
+.tool { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 4px 2px 2px }
+.tool .btn { min-height: 28px; padding: 3px 10px; font-weight: 500 }
+.addr { display: flex; gap: 6px; align-items: center; flex: 1 1 260px; font: 600 12.5px var(--f-ui) }
+.addr .sunk { flex: 1 1 auto; padding: 4px 8px; font: 500 12.5px var(--f-mono); white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+
+.tree { margin: 0; padding: 8px 0; overflow: auto; border-right: 1px solid var(--edge); background: var(--sheet); font-size: 13.5px }
+.tree .root { padding: 2px 12px 8px; font: 600 12.5px var(--f-mono); color: var(--ink-2); word-break: break-all }
+.tree ul { list-style: none; margin: 0; padding: 0 }
+.tree li > span { display: flex; gap: 6px; align-items: center; padding: 6px 12px 2px; font-weight: 600 }
+.tree li > span::before { content: ""; width: 14px; height: 11px; flex: none; background: #e2b660; border: 1px solid var(--edge); border-radius: 0 2px 0 0; box-shadow: inset 0 3px 0 #f2d48f }
+.tree li > span small { margin-left: auto; font: 500 11.5px var(--f-mono); color: var(--muted) }
+.tree a { display: flex; gap: 6px; align-items: center; padding: 4px 12px 4px 30px; text-decoration: none; font-family: var(--f-mono); font-size: 13px; min-height: 30px }
+.tree a::before { content: ""; width: 9px; height: 11px; flex: none; border: 1px solid var(--ink-2); background: var(--sheet) }
+.tree a.top { padding-left: 12px; font-family: var(--f-ui); font-weight: 600; font-size: 13.5px }
+.tree a.top::before { width: 14px; height: 12px; background: var(--ic-hi); border-color: var(--edge) }
+.tree a:hover { background: color-mix(in srgb, var(--title) 14%, var(--sheet)) }
+.tree a[aria-current="page"] { background: var(--title); color: var(--title-ink) }
+.tree a[aria-current="page"]::before { border-color: var(--title-ink) }
+.tree a.dim { color: var(--muted) }
+
+.doc { overflow: auto; padding: 18px 22px 28px; overscroll-behavior: contain }
+.doc .kick { margin: 0; font: 500 12.5px/1.4 var(--f-mono); color: var(--ink-2) }
+.doc h3.t { margin: 4px 0 6px; font: 650 clamp(19px, 2.2vw, 24px)/1.2 var(--f-ui); text-wrap: balance; max-width: 44ch }
+.doc .lede { margin: 0 0 14px; color: var(--ink-2); max-width: 70ch }
+.doc h4 { margin: 22px 0 8px; font: 700 13px/1.3 var(--f-ui); display: flex; align-items: center; gap: 8px }
+.doc h4::after { content: ""; flex: 1; border-top: 1px solid var(--rule) }
+.doc p { max-width: 72ch }
+.box { border: 1px solid var(--edge); padding: 12px 14px; background: var(--sheet); box-shadow: inset 1px 1px 0 var(--bev-hi) }
+.facts { display: grid; grid-template-columns: 11em minmax(0, 1fr); gap: 8px 16px; margin: 0; font-size: 14px }
+.facts dt { font-weight: 600 } .facts dd { margin: 0; color: var(--ink-2) }
+.facts dd b { color: var(--ink); font-family: var(--f-mono); font-weight: 600 }
+.flow { width: 100%; height: auto; display: block }
+.flow text { font: 12px var(--f-ui); fill: var(--ink) } .flow .s { font: 11px var(--f-mono); fill: var(--ink-2) }
+.flow rect { fill: var(--sheet); stroke: var(--ink); stroke-width: 1 } .flow rect.you { fill: var(--hi-cell) } .flow rect.hid { stroke-dasharray: 4 3 }
+.flow path { stroke: var(--ink); fill: none; stroke-width: 1.2 } .flow .ah { fill: var(--ink) }
+/* The task diagram: four boxes joined by arrows, one row on wide screens, one column on phones. */
+.flowh { display: grid; grid-template-columns: minmax(0, 1fr) 22px minmax(0, 1fr) 22px minmax(0, 1fr) 22px minmax(0, 1fr); align-items: stretch; font-size: 13px; line-height: 1.4 }
+.flowh:has(> .fb:nth-of-type(3):last-of-type) { grid-template-columns: minmax(0, 1fr) 22px minmax(0, 1fr) 22px minmax(0, 1fr) }
+.flowh .fb { border: 1px solid var(--edge); background: var(--sheet); padding: 9px 10px; color: var(--ink-2); box-shadow: 2px 2px 0 color-mix(in srgb, var(--edge) 25%, transparent) }
+.flowh .fb b { display: block; margin-bottom: 3px; color: var(--ink); font-size: 13px }
+.flowh .fb.you { background: var(--hi-cell) } .flowh .fb.hid { border-style: dashed }
+.flowh .arr { position: relative } .flowh .arr::before { content: ""; position: absolute; left: 3px; right: 6px; top: 50%; border-top: 1.5px solid var(--ink) }
+.flowh .arr::after { content: ""; position: absolute; right: 2px; top: calc(50% - 4px); border: 4.5px solid transparent; border-left: 6px solid var(--ink); border-right: 0 }
+pre { background: var(--sheet); border: 1px solid var(--edge); box-shadow: inset 1px 1px 0 var(--bev-lo); padding: 10px 12px; overflow-x: auto; margin: 0; line-height: 1.5; font-size: 12.5px }
+.copyrow { display: flex; gap: 8px; align-items: flex-start } .copyrow pre { flex: 1 }
+.bars { display: grid; grid-template-columns: minmax(8em, 12em) minmax(0, 1fr) 4.2em; gap: 3px 10px; align-items: center; font-size: 13px }
+.bars i { display: block; height: 12px; background: var(--c, var(--ink-2)); border: 1px solid var(--edge) }
+.bars span:nth-child(3n) { font-family: var(--f-mono); text-align: right }
+.bars .best { font-weight: 600 }
+.src { font-size: 12.5px; color: var(--ink-2) }
+.viewer { display: grid; gap: 10px }
+.vbar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center }
+.seg { display: inline-flex } .seg .btn { min-width: 36px; min-height: 30px; padding: 3px 8px; font-family: var(--f-mono) }
+.truth { font: 13px var(--f-mono); color: var(--ink-2) }
+.vcanvas { width: 100%; height: 360px; display: block; background: var(--sheet) }
+.split { font-size: 13.5px } .split td, .split th { padding: 6px 8px; border-bottom: 1px solid var(--rule); text-align: right; font-family: var(--f-mono) }
+.split th { font: 600 12.5px var(--f-ui); color: var(--ink-2) } .split td:first-child, .split th:first-child { text-align: left; font-family: var(--f-ui) }
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px }
+.steps .box h5 { margin: 0 0 4px; font: 700 13.5px var(--f-ui) } .steps .box p { margin: 0; font-size: 13.5px; color: var(--ink-2) }
+.list { margin: 0; padding-left: 1.1em; display: grid; gap: 5px; font-size: 14px; color: var(--ink-2) }
+.changes { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; font-size: 13.5px }
+.changes li { display: grid; grid-template-columns: 7.5em 1fr; gap: 12px } .changes time { font: 12.5px var(--f-mono); color: var(--ink-2) }
+
+/* Classes that charts.js draws with. */
+.chart svg { display: block; overflow: visible }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font: 11.5px var(--f-mono); color: var(--ink-2); margin-top: 6px }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: -1px }
+.legend i.sq { border-radius: 0 } .legend i.k-bar { border-radius: 0; background: var(--ink); height: 8px; width: 14px }
+.legend i.k-ref { border-radius: 0; border: 1.5px solid var(--ink-2); height: 8px; width: 14px }
+.legend i.k-floor { border-radius: 0; background: color-mix(in srgb, var(--muted) 45%, transparent); height: 8px; width: 14px }
+.legend i.k-ci { border-radius: 0; height: 2px; width: 14px; background: var(--ink-2); vertical-align: 3px }
+.fp-grid { stroke: var(--rule) } .fp-tick { font: 10.5px var(--f-mono); fill: var(--ink-2) } .fp-axis { font: 11.5px var(--f-ui); fill: var(--ink-2) }
+.fp-easy { fill: color-mix(in srgb, var(--ink) 5%, transparent) } .fp-bar { stroke: var(--ink-2); stroke-width: 1.25; stroke-dasharray: 5 3 }
+.fp-task { font: 700 13px var(--f-ui); fill: var(--ink) } .fp-status { font: 500 12px var(--f-ui) } .fp-status.in { fill: var(--ink-2) } .fp-status.out { fill: var(--muted) }
+.fp-arm { font: 12.5px var(--f-ui); fill: var(--ink-2) }
+.fp-ci { stroke: var(--ink); stroke-width: 1.5 } .fp-ci.floor { stroke: var(--muted) } .fp-ci.ref { stroke: var(--ink-2) }
+.fp-pt.agent { fill: var(--ink) } .fp-pt.floor { fill: var(--muted) } .fp-pt.ref { fill: var(--sheet); stroke: var(--ink); stroke-width: 1.5 }
+.fp-val { font: 11px var(--f-mono); fill: var(--ink-2) }
+.cb-bar.agent { fill: var(--ink) } .cb-bar.ref { fill: var(--sheet); stroke: var(--ink-2); stroke-width: 1.5 } .cb-bar.floor { fill: color-mix(in srgb, var(--muted) 45%, transparent) }
+.cb-ci { stroke: var(--muted); stroke-width: 2 } .cb-val { font: 600 12px var(--f-mono); fill: var(--ink) }
+
+@media (max-width: 1099px) {
+  .icons { position: static; display: flex; flex-wrap: wrap; justify-content: center; width: auto; max-width: 1120px; margin: 14px auto 0; gap: 2px 8px }
+  .dicon { width: 92px }
+}
+@media (max-width: 960px) { .flowh, .flowh:has(> .fb:nth-of-type(3):last-of-type) { grid-template-columns: minmax(0, 1fr) } .flowh .arr { height: 18px } .flowh .arr::before { left: 50%; right: auto; top: 2px; bottom: 6px; border-top: 0; border-left: 1.5px solid var(--ink) } .flowh .arr::after { left: calc(50% - 4px); right: auto; top: auto; bottom: 1px; border: 4.5px solid transparent; border-top: 6px solid var(--ink); border-bottom: 0 }
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)) } .steps { grid-template-columns: 1fr } }
+@media (max-width: 760px) {
+  .dev { grid-template-columns: minmax(0, 1fr) } .stage { min-height: 340px; border-right: 0; border-bottom: 1px solid var(--rule) } .hint { display: none }
+  .win.float, .win.float.max { left: 0 !important; top: 0 !important; width: 100vw; height: calc(100dvh - var(--bar-h) - env(safe-area-inset-bottom, 0px)); padding: 2px; box-shadow: none; padding-top: env(safe-area-inset-top, 0) }
+  .win.float .tb { cursor: default } .win.float .tbb.mx { display: none }
+  .win.float .wbody { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) }
+  .tree { border-right: 0; border-bottom: 1px solid var(--edge); padding: 4px 0; overflow-x: auto; overflow-y: hidden; white-space: nowrap }
+  .tree .root, .tree li > span { display: none }
+  .tree ul { display: flex; gap: 0; width: max-content } .tree ul ul { display: contents } .tree li { display: contents }
+  .tree a, .tree a.top { padding: 4px 10px; flex: none } .tree a::before { display: none }
+  .addr { display: none } .doc { padding: 14px 14px 24px }
+  .facts { grid-template-columns: minmax(0, 1fr); gap: 2px } .facts dd { margin-bottom: 8px }
+  .bar .clock span:first-child { display: none } .bar .wins .btn { max-width: 140px }
+  .menu { left: 4px; right: 4px; width: auto }
+}
+@media (max-width: 520px) {
+  .cards { grid-template-columns: minmax(0, 1fr) }
+  .dicon { width: 76px; font-size: 11.5px }
+  .plate { padding: 14px 14px 10px } .vfd { padding: 10px 10px 8px } .vfd h1 { font-size: clamp(19px, 6.6vw, 26px); letter-spacing: 0.02em }
+  .pane { padding: 12px 10px 14px } .mx td, .mx th { padding: 6px 7px }
+  .bars { grid-template-columns: minmax(0, 7.5em) minmax(0, 1fr) 3.8em }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important } }

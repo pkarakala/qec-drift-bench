@@ -1,0 +1,421 @@
+{
+ "decoder": {
+  "source": "paper/workshop-20261111/evidence/model-pass-rates.json",
+  "tasks": 85,
+  "efforts": [
+   "low",
+   "medium",
+   "high",
+   "xhigh",
+   "max",
+   "ultra"
+  ],
+  "configurations": 23,
+  "models": [
+   {
+    "id": "gpt-6-astra",
+    "name": "GPT-6 Astra",
+    "cells": {
+     "max": {
+      "passes": 59,
+      "tasks": 85,
+      "rate": 69.4,
+      "ci": [
+       53.3,
+       94.6
+      ]
+     },
+     "ultra": {
+      "passes": 49,
+      "tasks": 85,
+      "rate": 57.6,
+      "ci": [
+       38.1,
+       92.3
+      ]
+     },
+     "xhigh": {
+      "passes": 46,
+      "tasks": 85,
+      "rate": 54.1,
+      "ci": [
+       33.0,
+       96.1
+      ]
+     },
+     "high": {
+      "passes": 46,
+      "tasks": 85,
+      "rate": 54.1,
+      "ci": [
+       33.7,
+       94.4
+      ]
+     },
+     "medium": {
+      "passes": 43,
+      "tasks": 85,
+      "rate": 50.6,
+      "ci": [
+       28.0,
+       98.0
+      ]
+     },
+     "low": {
+      "passes": 39,
+      "tasks": 85,
+      "rate": 45.9,
+      "ci": [
+       24.1,
+       95.7
+      ]
+     }
+    }
+   },
+   {
+    "id": "gpt-5.6-sol",
+    "name": "GPT-5.6 Sol",
+    "cells": {
+     "max": {
+      "passes": 43,
+      "tasks": 85,
+      "rate": 50.6,
+      "ci": [
+       33.0,
+       84.3
+      ]
+     },
+     "ultra": {
+      "passes": 36,
+      "tasks": 85,
+      "rate": 42.4,
+      "ci": [
+       25.7,
+       78.9
+      ]
+     },
+     "xhigh": {
+      "passes": 35,
+      "tasks": 85,
+      "rate": 41.2,
+      "ci": [
+       23.6,
+       78.7
+      ]
+     },
+     "high": {
+      "passes": 24,
+      "tasks": 85,
+      "rate": 28.2,
+      "ci": [
+       9.8,
+       66.7
+      ]
+     },
+     "medium": {
+      "passes": 17,
+      "tasks": 85,
+      "rate": 20.0,
+      "ci": [
+       4.2,
+       57.1
+      ]
+     },
+     "low": {
+      "passes": 10,
+      "tasks": 85,
+      "rate": 11.8,
+      "ci": [
+       0.0,
+       42.0
+      ]
+     }
+    }
+   },
+   {
+    "id": "gpt-5.6-terra",
+    "name": "GPT-5.6 Terra",
+    "cells": {
+     "max": {
+      "passes": 28,
+      "tasks": 85,
+      "rate": 32.9,
+      "ci": [
+       14.6,
+       70.2
+      ]
+     },
+     "ultra": {
+      "passes": 26,
+      "tasks": 85,
+      "rate": 30.6,
+      "ci": [
+       13.0,
+       68.3
+      ]
+     },
+     "xhigh": {
+      "passes": 12,
+      "tasks": 85,
+      "rate": 14.1,
+      "ci": [
+       3.2,
+       38.5
+      ]
+     },
+     "high": {
+      "passes": 7,
+      "tasks": 85,
+      "rate": 8.2,
+      "ci": [
+       0.0,
+       30.9
+      ]
+     },
+     "medium": {
+      "passes": 1,
+      "tasks": 85,
+      "rate": 1.2,
+      "ci": [
+       0.0,
+       6.8
+      ]
+     },
+     "low": {
+      "passes": 1,
+      "tasks": 85,
+      "rate": 1.2,
+      "ci": [
+       0.0,
+       7.1
+      ]
+     }
+    }
+   },
+   {
+    "id": "gpt-5.6-luna",
+    "name": "GPT-5.6 Luna",
+    "cells": {
+     "low": {
+      "passes": 0,
+      "tasks": 85,
+      "rate": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ]
+     },
+     "max": {
+      "passes": 4,
+      "tasks": 85,
+      "rate": 4.7,
+      "ci": [
+       0.0,
+       17.4
+      ]
+     },
+     "xhigh": {
+      "passes": 1,
+      "tasks": 85,
+      "rate": 1.2,
+      "ci": [
+       0.0,
+       6.8
+      ]
+     },
+     "high": {
+      "passes": 2,
+      "tasks": 85,
+      "rate": 2.4,
+      "ci": [
+       0.0,
+       11.4
+      ]
+     },
+     "medium": {
+      "passes": 0,
+      "tasks": 85,
+      "rate": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "structured": {
+  "source": "data/audits/three-environment-results.json",
+  "effort": "high",
+  "rollouts": 495,
+  "tasks_per_env": {
+   "control-pulses": 15,
+   "error-correction": 15,
+   "readout": 15
+  },
+  "metrics": {
+   "control-pulses": "Mean held-out rubric percent",
+   "error-correction": "Mean percent of nominal logical errors avoided, floored at zero",
+   "readout": "Mean held-out rubric percent"
+  },
+  "verified": "2026-12-05",
+  "models": [
+   {
+    "id": "gpt-6.2-astra",
+    "name": "GPT-6.2 Astra",
+    "percent": {
+     "control-pulses": 71.2,
+     "readout": 74.0,
+     "error-correction": 46.7
+    },
+    "ec_pass": 66.7
+   },
+   {
+    "id": "gpt-6.2-sol",
+    "name": "GPT-6.2 Sol",
+    "percent": {
+     "control-pulses": 65.0,
+     "readout": 72.4,
+     "error-correction": 47.7
+    },
+    "ec_pass": 66.7
+   },
+   {
+    "id": "gpt-6-astra",
+    "name": "GPT-6 Astra",
+    "percent": {
+     "control-pulses": 61.0,
+     "readout": 74.7,
+     "error-correction": 47.0
+    },
+    "ec_pass": 66.7
+   },
+   {
+    "id": "gpt-6.1-sol",
+    "name": "GPT-6.1 Sol",
+    "percent": {
+     "control-pulses": 62.2,
+     "readout": 71.8,
+     "error-correction": 47.7
+    },
+    "ec_pass": 73.3
+   },
+   {
+    "id": "gpt-6.1-terra",
+    "name": "GPT-6.1 Terra",
+    "percent": {
+     "control-pulses": 14.0,
+     "readout": 71.1,
+     "error-correction": 47.0
+    },
+    "ec_pass": 80.0
+   },
+   {
+    "id": "gpt-5.6-sol",
+    "name": "GPT-5.6 Sol",
+    "percent": {
+     "control-pulses": 28.6,
+     "readout": 55.4,
+     "error-correction": 34.2
+    },
+    "ec_pass": 40.0
+   },
+   {
+    "id": "gpt-5.6-terra",
+    "name": "GPT-5.6 Terra",
+    "percent": {
+     "control-pulses": 23.3,
+     "readout": 63.4,
+     "error-correction": 20.1
+    },
+    "ec_pass": 26.7
+   },
+   {
+    "id": "gpt-6-sol",
+    "name": "GPT-6 Sol",
+    "percent": {
+     "control-pulses": 14.6,
+     "readout": 64.0,
+     "error-correction": 22.4
+    },
+    "ec_pass": 20.0
+   },
+   {
+    "id": "gpt-5.6-luna",
+    "name": "GPT-5.6 Luna",
+    "percent": {
+     "control-pulses": 9.9,
+     "readout": 54.2,
+     "error-correction": 3.1
+    },
+    "ec_pass": 0.0
+   },
+   {
+    "id": "gpt-reserve",
+    "name": "GPT Reserve",
+    "percent": {
+     "control-pulses": 7.7,
+     "readout": 49.1,
+     "error-correction": 2.8
+    },
+    "ec_pass": 0.0
+   },
+   {
+    "id": "gpt-6-luna",
+    "name": "GPT-6 Luna",
+    "percent": {
+     "control-pulses": 9.3,
+     "readout": 41.5,
+     "error-correction": 3.1
+    },
+    "ec_pass": 0.0
+   }
+  ],
+  "ec_groups": {
+   "scope": "All 11 model configurations on the 15 matched error-correction tasks.",
+   "groups": {
+    "All 165": {
+     "correct_diagnosis": 130,
+     "correct_diagnosis_but_failed": 64,
+     "diagnosis_percent": 78.8,
+     "incorrect_diagnosis": 35,
+     "joint_pass": 66,
+     "joint_pass_percent": 40,
+     "pass_given_correct_diagnosis_percent": 50.8,
+     "rollouts": 165
+    },
+    "Control": {
+     "correct_diagnosis": 33,
+     "correct_diagnosis_but_failed": 11,
+     "diagnosis_percent": 100,
+     "incorrect_diagnosis": 0,
+     "joint_pass": 22,
+     "joint_pass_percent": 66.7,
+     "pass_given_correct_diagnosis_percent": 66.7,
+     "rollouts": 33
+    },
+    "Moving faults": {
+     "correct_diagnosis": 61,
+     "correct_diagnosis_but_failed": 43,
+     "diagnosis_percent": 69.3,
+     "incorrect_diagnosis": 27,
+     "joint_pass": 18,
+     "joint_pass_percent": 20.5,
+     "pass_given_correct_diagnosis_percent": 29.5,
+     "rollouts": 88
+    },
+    "Other drift": {
+     "correct_diagnosis": 36,
+     "correct_diagnosis_but_failed": 10,
+     "diagnosis_percent": 81.8,
+     "incorrect_diagnosis": 8,
+     "joint_pass": 26,
+     "joint_pass_percent": 59.1,
+     "pass_given_correct_diagnosis_percent": 72.2,
+     "rollouts": 44
+    }
+   }
+  }
+ }
+}
